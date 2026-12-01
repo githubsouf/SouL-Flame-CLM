@@ -1,5 +1,7 @@
 # SoulFlame-CLM
 
+[![tests](https://github.com/githubsouf/SouL-Flame-CLM/actions/workflows/tests.yml/badge.svg)](https://github.com/githubsouf/SouL-Flame-CLM/actions/workflows/tests.yml)
+
 **A decoder-only causal Transformer language model built from first principles in PyTorch.**
 
 SoulFlame-CLM is a learning-driven language-model engineering project focused on understanding, implementing, testing, training, and evaluating a Transformer without relying on a ready-made GPT or Transformer implementation.

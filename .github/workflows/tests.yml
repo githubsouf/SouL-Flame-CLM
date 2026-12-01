@@ -1,0 +1,28 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: "0 5 * * 1"   # Monday: catch breakage from new torch / tiktoken releases
+
+jobs:
+  pytest:
+    name: component tests (CPU)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      # CPU wheel: ~200 MB instead of ~2 GB of CUDA libraries nobody uses in CI
+      - name: install torch (CPU)
+        run: pip install torch --index-url https://download.pytorch.org/whl/cpu
+      - name: install the rest
+        run: pip install tiktoken numpy pytest
+      - name: pytest
+        run: pytest -q
