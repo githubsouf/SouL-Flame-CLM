@@ -1,4 +1,4 @@
-torch>=2.2
-tiktoken>=0.7
+torch>=2.15.0
+tiktoken>=0.14.0
 numpy
 pytest
